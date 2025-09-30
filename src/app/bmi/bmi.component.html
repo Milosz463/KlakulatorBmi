@@ -1,0 +1,24 @@
+<div class="container">
+    <div class="row">
+        <div class="col-5 bg-info">
+            <label class="form-label">Waga
+                <input class="form-control" type="number" [(ngModel)]="waga">kg
+            </label><br>
+            <label class="form-label">Wzrost
+                <input class="form-control" type="number" [(ngModel)]="wzrost">m
+            </label>
+        </div>
+        <div class="col-3">
+            <button class="btn btn-success" (click)="liczBmi()">oblicz</button>
+        </div>
+        <div class="col-4 bg-success-subtle" >
+            <img src="bmi_wzor.png" alt="zdj" width="200px"><br>
+            
+            <p class="bmi">Twoje bmi: {{bmi}}</p>
+            <p class="twojaWaga">Twoja waga:{{waga}}</p>
+            <p class="twojWzrost">Twoj wzrost:{{wzrost}}</p>
+
+        </div>
+    </div>
+</div>
+

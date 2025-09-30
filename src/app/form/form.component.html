@@ -1,0 +1,51 @@
+<div class="container">
+    <div class="row">
+        
+        <div class="col">
+        <input type="radio" value="k" [(ngModel)]="plec">Kobieta<br>
+        <input type="radio" value="m" [(ngModel)]="plec">Mezczyzna<br>
+        </div>
+       
+        <div class="col">
+        <h4>Ulubione jedzenie</h4>
+        <input type="checkbox" [(ngModel)]="bialko">Bialko<br>
+        <input type="checkbox" [(ngModel)]="warzywa" >Warzywa<br>
+        <input type="checkbox" [(ngModel)]="Kebab">Kebab<br>
+        <input type="checkbox" [(ngModel)]="Kurczak">Kurczak<br>
+        </div>
+        
+        <div class="col">
+            <h4>Wiek</h4>
+       <select [(ngModel)]="wiek">
+        <option value="18-25">18-25</option>
+        <option value="26-35">26-35</option>
+        <option value="36-45">36-45</option>
+        <option value="46-70">46-70</option>
+       </select>
+        </div>
+       
+    
+    </div>
+    <div class="row">
+        <div class="col">
+            <button (click)="pokaz()" class="btn btn-success">analiza</button>
+        </div>
+        <div class="col">
+            @if(pokazparagraf){
+            <p [class.rozowa]="plec=='k'"
+            [class.niebieska]="plec=='m'" >Wynik analizy
+            Jesteś
+            @if(plec=='k'){kobieta}
+            @else{mezczyzna}<br>
+            Twoje ulubione jedzenie:
+            @if(bialko){bialko, }
+            @if(warzywa){warzywa, }
+            @if(Kurczak){kurczak, }
+            @if(Kebab){kebab}
+            <br>
+            Masz {{wiek}} lat
+            </p>
+        }
+        </div>
+    </div>
+</div>
